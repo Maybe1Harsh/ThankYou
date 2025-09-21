@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verified - Thank You | CureVeda</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* CureVeda Registration Success Page Styles */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F8FFF8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden;
+            animation: slideInUp 0.6s ease-out;
+            width: 100vw;
+            min-height: 100vh;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #98FB98;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Success Icon */
+        .success-icon {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .success-icon i {
+            font-size: 5rem;
+            color: #32CD32;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Success Content */
+        .success-content {
+            padding: 0 40px 40px;
+            text-align: center;
+        }
+
+        .success-content h2 {
+            font-size: 2.2rem;
+            color: #2F4F4F;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .main-message {
+            font-size: 1.1rem;
+            color: #556B2F;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Authentication Confirmation */
+        .auth-confirmation {
+            background: #F0FFF0;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid #32CD32;
+        }
+
+        .confirmation-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #2F4F4F;
+        }
+
+        .confirmation-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .confirmation-item i {
+            color: #32CD32;
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        /* Next Steps */
+        .next-steps {
+            background: #F0FFFF;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+            border-left: 4px solid #20B2AA;
+        }
+
+        .next-steps h3 {
+            color: #008B8B;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        .next-steps ol {
+            padding-left: 20px;
+        }
+
+        .next-steps li {
+            margin-bottom: 10px;
+            color: #2F4F4F;
+            line-height: 1.5;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 150px;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #32CD32, #228B22);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #228B22, #006400);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(50, 205, 50, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2F4F4F, #008B8B);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #708090, #20B2AA);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(47, 79, 79, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #f8f9fa;
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer p {
+            color: #6c757d;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #228B22;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #006400;
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+            
+            .success-content {
+                padding: 0 25px 30px;
+            }
+            
+            .header {
+                padding: 25px;
+            }
+            
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .logo i {
+                font-size: 2rem;
+            }
+            
+            .success-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .success-icon i {
+                font-size: 4rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .auth-confirmation,
+            .next-steps {
+                padding: 20px;
+                margin: 20px 0;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .success-card {
+                border-radius: 0;
+            }
+            
+            .success-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .main-message {
+                font-size: 1rem;
+            }
+            
+            .success-icon {
+                padding: 30px 20px 15px;
+            }
+            
+            .success-icon i {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* Loading Animation for when page loads */
+        .success-card {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hover effects for confirmation items */
+        .confirmation-item:hover {
+            transform: translateX(5px);
+            transition: transform 0.2s ease;
+        }
+
+        /* Focus styles for accessibility */
+        .btn:focus {
+            outline: 3px solid rgba(50, 205, 50, 0.5);
+            outline-offset: 2px;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .success-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .action-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-card">
+            <!-- Header Section -->
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <h1>CureVeda</h1>
+                </div>
+            </div>
+
+            <!-- Success Icon -->
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-content">
+                <h2>Email Verified Successfully!</h2>
+                <p class="main-message">
+                    Thank you for choosing CureVeda. Your email has been authenticated and your account is now fully activated.
+                </p>
+                
+                <!-- Authentication Confirmation -->
+                <div class="auth-confirmation">
+                    <div class="confirmation-item">
+                        <i class="fas fa-envelope-check"></i>
+                        <span>Email successfully verified</span>
+                    </div>
+                    <div class="confirmation-item">
+                        <i class="fas fa-user-check"></i>
+                        <span>Account fully activated</span>
+                    </div>
+                    <div class="confirmation-item">
+                        <i class="fas fa-database"></i>
+                        <span>Welcome to CureVeda community</span>
+                    </div>
+                </div>
+
+                <!-- Next Steps -->
+                <div class="next-steps">
+                    <h3>Welcome to CureVeda!</h3>
+                    <ol>
+                        <li>Your email authentication is complete</li>
+                        <li>Explore personalized health recommendations</li>
+                        <li>Access your wellness dashboard</li>
+                        <li>Connect with healthcare professionals</li>
+                    </ol>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>&copy; 2025 CureVeda. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#support">Support</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Welcome message after 3 seconds
+        setTimeout(function() {
+            console.log('Welcome to CureVeda! Your journey to better health starts now.');
+        }, 3000);
+
+        // Optional: Auto-redirect functionality can be added here if needed
+        // setTimeout(function() {
+        //     window.location.href = 'your-redirect-url.html';
+        // }, 10000);
+    </script>
+</body>
+</html>
